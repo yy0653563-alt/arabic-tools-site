@@ -21,7 +21,7 @@ app.get('/health', (req, res) => res.json({ ok: true, service: 'arabic-tools-ser
 
 function runFfmpeg(args) {
   return new Promise((resolve, reject) => {
-    execFile(ffmpeg, args, { timeout: 240000 }, (err, stdout, stderr) => {
+    execFile(ffmpeg, args, { timeout: 600000 }, (err, stdout, stderr) => {
       if (err) reject(new Error(stderr || err.message));
       else resolve();
     });
@@ -47,17 +47,38 @@ app.post('/api/audio-trim', upload.single('file'), async (req, res) => {
   }
 });
 
-app.post('/api/video-compress', upload.single('file'), async (req, res) => {
+const videoJobs = new Map();
+
+app.post('/api/video/start', upload.single('file'), async (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'missing file' });
   const width = [480, 640, 854].includes(Number(req.body.width)) ? Number(req.body.width) : 640;
-  const out = path.join('/tmp/tools-uploads', `${req.file.filename}-compressed.mp4`);
+  const id = `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  const out = path.join('/tmp/tools-uploads', `${id}-compressed.mp4`);
+  const job = { status: 'processing', out, input: req.file.path, started: Date.now() };
+  videoJobs.set(id, job);
+  res.json({ id });
   try {
-    await runFfmpeg(['-y', '-i', req.file.path, '-vf', `scale=${width}:-2`, '-c:v', 'libx264', '-crf', '30', '-preset', 'ultrafast', '-threads', '2', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', out]);
-    res.download(out, 'compressed-video.mp4', () => cleanup(req.file.path, out));
+    await runFfmpeg(['-y', '-i', req.file.path, '-vf', `fps=24,scale='min(${width},iw)':-2`, '-c:v', 'libx264', '-crf', '30', '-preset', 'ultrafast', '-threads', '2', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', out]);
+    job.status = 'done';
   } catch (e) {
-    cleanup(req.file.path, out);
-    res.status(500).json({ error: 'video failed' });
+    job.status = 'error';
+    job.error = 'video failed';
+  } finally {
+    cleanup(job.input);
+    setTimeout(() => { videoJobs.delete(id); cleanup(out); }, 15 * 60 * 1000);
   }
+});
+
+app.get('/api/video/status/:id', (req, res) => {
+  const job = videoJobs.get(req.params.id);
+  if (!job) return res.status(404).json({ error: 'not found' });
+  res.json({ status: job.status, error: job.error || null, seconds: Math.round((Date.now() - job.started) / 1000) });
+});
+
+app.get('/api/video/download/:id', (req, res) => {
+  const job = videoJobs.get(req.params.id);
+  if (!job || job.status !== 'done') return res.status(404).json({ error: 'not ready' });
+  res.download(job.out, 'compressed-video.mp4', () => { videoJobs.delete(req.params.id); cleanup(job.out); });
 });
 
 const port = process.env.PORT || 3000;
