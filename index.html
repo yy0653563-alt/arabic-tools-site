@@ -6,16 +6,17 @@
 <title>أدواتي | أدوات عربية تعمل في المتصفح</title>
 <meta name="theme-color" content="#0b1020">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(circle at top right,#23306b 0,#0b1020 42%,#070a14 100%);color:#f4f7ff;min-height:100vh}
-header{padding:28px 18px 10px;text-align:center}h1{margin:0;font-size:clamp(2rem,7vw,3.4rem);letter-spacing:-.04em}.sub{color:#b9c4e8;max-width:680px;margin:10px auto 0;line-height:1.8}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;padding:18px;max-width:1100px;margin:auto}
-.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:22px;padding:16px;backdrop-filter:blur(10px);box-shadow:0 18px 50px rgba(0,0,0,.25)}
-.card h2{margin:0 0 8px;font-size:1.15rem}.card p{color:#b9c4e8;line-height:1.7;margin:0 0 12px;font-size:.95rem}
-button,.btn{background:linear-gradient(135deg,#6d7cff,#22c7a9);color:white;border:0;border-radius:14px;padding:11px 14px;font-weight:700;cursor:pointer;width:100%}
-button:active{transform:scale(.98)}input,textarea,select{width:100%;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:#fff;border-radius:14px;padding:11px;margin:6px 0 10px;font:inherit}
-textarea{min-height:110px;resize:vertical}.out{background:rgba(0,0,0,.28);border-radius:14px;padding:10px;min-height:42px;white-space:pre-wrap;word-break:break-word;color:#dff7ef}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.small{font-size:.85rem;color:#9fb0dd}.qr{display:flex;justify-content:center;background:#fff;border-radius:16px;padding:12px;min-height:180px;align-items:center}
-footer{text-align:center;color:#93a3cf;padding:8px 18px 28px;line-height:1.8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#2b1055 0%,#7597de 38%,#12c2a0 72%,#f6d365 115%);color:#fff;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 18% 8%,rgba(255,255,255,.38),transparent 28%),radial-gradient(circle at 85% 18%,rgba(255,255,255,.24),transparent 30%),radial-gradient(circle at 50% 95%,rgba(0,0,0,.22),transparent 42%);pointer-events:none}
+header,main,footer{position:relative;z-index:1}header{padding:34px 18px 8px;text-align:center}h1{margin:0;font-size:clamp(2.4rem,9vw,4.4rem);letter-spacing:-.05em;text-shadow:0 10px 35px rgba(0,0,0,.25)}.sub{color:rgba(255,255,255,.9);max-width:680px;margin:10px auto 0;line-height:1.9;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:18px;max-width:1120px;margin:auto}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.42);border-radius:26px;padding:17px;backdrop-filter:blur(18px) saturate(150%);box-shadow:0 22px 55px rgba(31,15,83,.28),inset 0 1px 0 rgba(255,255,255,.45)}
+.card h2{margin:0 0 8px;font-size:1.18rem}.card p{color:rgba(255,255,255,.88);line-height:1.75;margin:0 0 12px;font-size:.95rem}
+button,.btn{background:linear-gradient(135deg,#ff5f9e,#7c5cff 52%,#00c2a8);color:white;border:0;border-radius:15px;padding:11px 14px;font-weight:800;cursor:pointer;width:100%;box-shadow:0 10px 24px rgba(60,20,120,.25)}
+button:active{transform:scale(.98)}input,textarea,select{width:100%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.2);color:#fff;border-radius:15px;padding:11px;margin:6px 0 10px;font:inherit;outline:none}input::placeholder,textarea::placeholder{color:rgba(255,255,255,.72)}select option{color:#222}
+textarea{min-height:110px;resize:vertical}.out{background:rgba(20,12,55,.28);border:1px solid rgba(255,255,255,.22);border-radius:15px;padding:10px;min-height:42px;white-space:pre-wrap;word-break:break-word;color:#eafff8}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.small{font-size:.85rem;color:#e8ecff}.qr{display:flex;justify-content:center;background:#fff;border-radius:18px;padding:12px;min-height:180px;align-items:center;color:#222}
+footer{text-align:center;color:rgba(255,255,255,.9);padding:8px 18px 30px;line-height:1.8}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
