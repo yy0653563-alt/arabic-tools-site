@@ -39,7 +39,7 @@ app.post('/api/audio-trim', upload.single('file'), async (req, res) => {
   const bitrate = [32, 64, 96, 128].includes(Number(req.body.bitrate)) ? Number(req.body.bitrate) : 64;
   const out = path.join('/tmp/tools-uploads', `${req.file.filename}-cut.mp3`);
   try {
-    await runFfmpeg(['-y', '-ss', String(start), '-to', String(end), '-i', req.file.path, '-ac', '1', '-ar', '22050', '-b:a', `${bitrate}k`, out]);
+    await runFfmpeg(['-y', '-ss', String(start), '-i', req.file.path, '-t', String(end - start), '-ac', '1', '-ar', '22050', '-b:a', `${bitrate}k`, out]);
     res.download(out, 'audio-cut.mp3', () => cleanup(req.file.path, out));
   } catch (e) {
     cleanup(req.file.path, out);
@@ -52,7 +52,7 @@ app.post('/api/video-compress', upload.single('file'), async (req, res) => {
   const width = [480, 640, 854].includes(Number(req.body.width)) ? Number(req.body.width) : 640;
   const out = path.join('/tmp/tools-uploads', `${req.file.filename}-compressed.mp4`);
   try {
-    await runFfmpeg(['-y', '-i', req.file.path, '-vf', `scale=${width}:-2`, '-c:v', 'libx264', '-crf', '28', '-preset', 'veryfast', '-threads', '2', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', out]);
+    await runFfmpeg(['-y', '-i', req.file.path, '-vf', `scale=${width}:-2`, '-c:v', 'libx264', '-crf', '30', '-preset', 'ultrafast', '-threads', '2', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', out]);
     res.download(out, 'compressed-video.mp4', () => cleanup(req.file.path, out));
   } catch (e) {
     cleanup(req.file.path, out);
