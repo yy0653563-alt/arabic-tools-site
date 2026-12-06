@@ -36,9 +36,10 @@ app.post('/api/audio-trim', upload.single('file'), async (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'missing file' });
   const start = Math.max(0, Number(req.body.start) || 0);
   const end = Math.max(start + 0.1, Number(req.body.end) || start + 10);
+  const bitrate = [32, 64, 96, 128].includes(Number(req.body.bitrate)) ? Number(req.body.bitrate) : 64;
   const out = path.join('/tmp/tools-uploads', `${req.file.filename}-cut.mp3`);
   try {
-    await runFfmpeg(['-y', '-ss', String(start), '-to', String(end), '-i', req.file.path, '-ac', '1', '-ar', '22050', '-b:a', '64k', out]);
+    await runFfmpeg(['-y', '-ss', String(start), '-to', String(end), '-i', req.file.path, '-ac', '1', '-ar', '22050', '-b:a', `${bitrate}k`, out]);
     res.download(out, 'audio-cut.mp3', () => cleanup(req.file.path, out));
   } catch (e) {
     cleanup(req.file.path, out);
