@@ -58,7 +58,7 @@ app.post('/api/video/start', upload.single('file'), async (req, res) => {
   videoJobs.set(id, job);
   res.json({ id });
   try {
-    await runFfmpeg(['-y', '-i', req.file.path, '-vf', `fps=24,scale='min(${width},iw)':-2`, '-c:v', 'libx264', '-crf', '30', '-preset', 'ultrafast', '-threads', '2', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', out]);
+    await runFfmpeg(['-y', '-i', req.file.path, '-vf', `fps=20,scale='min(${width},iw)':-2`, '-c:v', 'mpeg4', '-q:v', '6', '-threads', '2', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', out]);
     job.status = 'done';
   } catch (e) {
     job.status = 'error';
